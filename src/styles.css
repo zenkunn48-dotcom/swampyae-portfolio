@@ -216,26 +216,13 @@
 .build-card-frame { position: absolute; inset: 1px; z-index: 10; border: 1px dashed var(--build-blue); border-radius: inherit; pointer-events: none; }
 .build-card-frame .build-label { top: 8px; left: 8px; transform: none; max-width: calc(100% - 16px); }
 @media (max-width: 767px) { .build-cursor { display: none; } }
-.build-scroll-hint { display: none; }
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-  .editorial-scene { height: 100svh; min-height: 740px; }
-  .build-mobile-pending .editorial-name span,
-  .build-mobile-pending .editorial-portrait,
-  .build-mobile-pending .editorial-badge,
-  .build-mobile-pending .editorial-role,
-  .build-mobile-pending .editorial-expertise,
-  .build-mobile-pending .editorial-action,
-  .build-mobile-pending .editorial-availability { opacity: 0; }
-  .build-scroll-hint { display: block; position: absolute; z-index: 11; left: 24px; top: min(65svh, 620px); font: 11px/1.5 monospace; color: var(--foreground); animation: build-hint-in .2s ease-out both; pointer-events: none; }
-  .build-layer-light .build-skeleton { background: repeating-linear-gradient(to bottom, var(--build-skeleton) 0 8px, transparent 8px 32px); }
-  .build-layer-light .build-box-photo .build-skeleton { background: var(--build-placeholder); }
-  .build-layer-light .build-guide { border-color: var(--build-blue); }
-  .build-pinned-light .editorial-name { text-shadow: none; }
-  .build-pinned-light .editorial-portrait { backdrop-filter: none; box-shadow: none; }
-  .build-pinned-light .editorial-portrait::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: -16px 0 44px -12px var(--editorial-backlight-cyan), 16px 0 44px -12px var(--editorial-backlight-violet), 0 16px 40px -16px var(--editorial-shadow); opacity: var(--build-glow-opacity, 0); }
-  .build-pinned-light .editorial-badge, .build-pinned-light .editorial-action { backdrop-filter: none; box-shadow: none; }
+@media (max-width: 1023px) {
+  .build-layer, .build-card-frame, .build-skip { display: none; }
 }
-@keyframes build-hint-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .original-reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease-out, transform .6s ease-out; }
+  .original-reveal-visible { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .build-layer, .build-card-frame, .build-skip { display: none; }
 }

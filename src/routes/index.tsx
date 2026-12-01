@@ -207,7 +207,12 @@ function useInView<T extends HTMLElement>(opts: IntersectionObserverInit = { thr
 }
 
 function Reveal({ children, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  return <div className={className}>{children}</div>;
+  const { ref, inView } = useInView<HTMLDivElement>();
+  const [entered, setEntered] = useState(false);
+  useEffect(() => {
+    if (inView) setEntered(true);
+  }, [inView]);
+  return <div ref={ref} className={`original-reveal ${entered ? "original-reveal-visible" : ""} ${className}`}>{children}</div>;
 }
 
 function AnimatedCounter({ value, duration = 1500 }: { value: string; duration?: number }) {

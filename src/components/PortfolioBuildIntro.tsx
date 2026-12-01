@@ -1,10 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
 import { introScrollDistance } from '@/lib/build-intro';
-import { setupMobileBuild } from '@/lib/mobile-build-intro';
 
 const targets = [
   ['.editorial-name span:first-child', 'H1 · AUNG', .35],
@@ -21,8 +20,16 @@ const targets = [
 /** All DOM measurements and GSAP registration stay inside the browser lifecycle. */
 export function PortfolioBuildIntro() {
   const skip = useRef<HTMLButtonElement>(null);
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
+    const update = () => setDesktop(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   useGSAP((_context, contextSafe) => {
-    gsap.registerPlugin(ScrollTrigger);
+    if (!desktop) return;
     const hero = document.querySelector<HTMLElement>('.editorial-scene');
     const main = document.querySelector('main');
     if (!hero || !main || !contextSafe) return;
@@ -31,8 +38,8 @@ export function PortfolioBuildIntro() {
     const media = gsap.matchMedia();
     const initialize = contextSafe(() => {
       if (disposed) return;
-      media.add('(prefers-reduced-motion: no-preference) and (max-width: 1023px)', () => setupMobileBuild(hero, main, skip.current));
       media.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
+        gsap.registerPlugin(ScrollTrigger);
         const layer = document.createElement('div');
         layer.className = 'build-layer';
         layer.setAttribute('aria-hidden', 'true');
@@ -160,17 +167,11 @@ export function PortfolioBuildIntro() {
         };
       });
     });
-    const image = hero.querySelector('img');
-    const imageReady = image && !image.complete && window.innerWidth < 1024
-      ? new Promise<void>(resolve => {
-        const finish = () => { image.removeEventListener('load', finish); image.removeEventListener('error', finish); resolve(); };
-        image.addEventListener('load', finish); image.addEventListener('error', finish);
-        removals.push(() => { image.removeEventListener('load', finish); image.removeEventListener('error', finish); });
-      }) : Promise.resolve();
-    void Promise.all([document.fonts.ready, imageReady]).then(initialize);
+    void document.fonts.ready.then(initialize);
     return () => { disposed = true; media.revert(); removals.splice(0).forEach(remove => remove()); };
-  }, []);
+  }, { dependencies: [desktop], revertOnUpdate: true });
 
+  if (!desktop) return null;
   return <Button ref={skip} variant="ghost" className="build-skip" onClick={() => {
     const trigger = ScrollTrigger.getById('portfolio-build');
     if (trigger) window.scrollTo({ top: trigger.end + 1, behavior: 'smooth' });
