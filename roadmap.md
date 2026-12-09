@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add Motion Showcase after proposals, its navigation item, Vimeo poster and click-to-play player, theme support, and desktop wireframe registration.
+- [x] Verify Vimeo playback with sound and controls, navigation, desktop/mobile layout, and the existing intro boundary.
 - [x] Redesign the introduction as a centered editorial glass composition and verify desktop/mobile actions and layout.
 - [x] Add Google Ads and GA4 interactive animated charts with exact supplied summary metrics.
 - [x] Verify metric values, tab interactions, tooltips, and small-screen layout.

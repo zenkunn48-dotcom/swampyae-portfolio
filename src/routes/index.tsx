@@ -15,6 +15,7 @@ import { EcosystemLoop } from "@/components/EcosystemLoop";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { MarketingAnalytics } from "@/components/MarketingAnalytics";
 import { StrategyProposals } from "@/components/StrategyProposals";
+import { MotionShowcase } from "@/components/MotionShowcase";
 import { AutomationWorkflows } from "@/components/AutomationWorkflows";
 import { EditorialHero } from "@/components/EditorialHero";
 import { Button } from "@/components/ui/button";
@@ -55,6 +56,7 @@ export const Route = createFileRoute("/")({
 const nav = [
   { id: "about", label: "About Me" },
   { id: "services", label: "Services" },
+  { id: "motion", label: "Motion" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
@@ -318,11 +320,11 @@ function Portfolio() {
 
 
 
-        <div className="glass gradient-border mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-3xl px-6 py-3 shadow-2xl shadow-black/40 md:px-16">
+        <div className="glass gradient-border mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-3xl px-6 py-3 shadow-2xl shadow-black/40 lg:px-16">
           <button onClick={() => scrollTo("about")} className="text-lg font-extrabold tracking-tight">
             ASP<span className="text-gradient">.</span>
           </button>
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-3 md:flex lg:gap-7">
             {nav.map(n => (
               <button key={n.id} onClick={() => scrollTo(n.id)} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
                 {n.label}
@@ -408,6 +410,7 @@ function Portfolio() {
         <MarketingAnalytics />
 
         <StrategyProposals />
+        <MotionShowcase />
 
 
         {/* Services */}

@@ -215,6 +215,14 @@
 .build-cursor i { position: absolute; left: -6px; top: -6px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--build-blue); }
 .build-card-frame { position: absolute; inset: 1px; z-index: 10; border: 1px dashed var(--build-blue); border-radius: inherit; pointer-events: none; }
 .build-card-frame .build-label { top: 8px; left: 8px; transform: none; max-width: calc(100% - 16px); }
+.motion-player { box-shadow: 0 20px 60px -25px var(--editorial-shadow), 0 0 36px -18px var(--cyan); }
+.motion-poster { background: linear-gradient(135deg, var(--background), var(--surface), var(--background)); }
+.motion-showreel-badge { color: var(--primary-foreground); background: color-mix(in oklab, var(--background) 75%, transparent); }
+.motion-play { color: var(--primary-foreground); border: 1px solid color-mix(in oklab, var(--cyan) 55%, var(--border)); background: linear-gradient(135deg, color-mix(in oklab, var(--violet) 72%, transparent), color-mix(in oklab, var(--cyan) 58%, transparent)); backdrop-filter: blur(20px); box-shadow: 0 0 30px -8px var(--violet), 0 0 40px -14px var(--cyan); animation: motion-play-pulse 2.8s ease-in-out infinite; }
+.motion-play:hover { background: linear-gradient(135deg, var(--violet), var(--cyan)); }
+#motion > div:first-child > span { letter-spacing: 0.2em; }
+@keyframes motion-play-pulse { 0%, 100% { box-shadow: 0 0 30px -8px var(--violet), 0 0 40px -14px var(--cyan); } 50% { box-shadow: 0 0 40px -6px var(--violet), 0 0 50px -10px var(--cyan); } }
+@media (prefers-reduced-motion: reduce) { .motion-play { animation: none; } }
 @media (max-width: 767px) { .build-cursor { display: none; } }
 @media (max-width: 1023px) {
   .build-layer, .build-card-frame, .build-skip { display: none; }

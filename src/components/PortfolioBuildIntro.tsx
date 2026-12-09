@@ -137,7 +137,7 @@ export function PortfolioBuildIntro() {
           if (heading) gsap.fromTo(heading, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .6, scrollTrigger: { trigger: heading, start: 'top 75%', once: true } });
           cards.forEach((card, index) => {
             const frame = document.createElement('div'); frame.className = 'build-card-frame'; frame.setAttribute('aria-hidden', 'true');
-            const label = document.createElement('span'); label.className = 'build-label'; label.textContent = `Card · ${card.querySelector('h3')?.textContent || section.querySelector('h2')?.textContent || 'Metrics'}`;
+            const label = document.createElement('span'); label.className = 'build-label'; label.textContent = `Card · ${card.dataset['buildLabel'] || card.querySelector('h3')?.textContent || section.querySelector('h2')?.textContent || 'Metrics'}`;
             frame.append(label); card.append(frame); cardOverlays.push(frame);
             const originalPosition = card.style.position;
             if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
