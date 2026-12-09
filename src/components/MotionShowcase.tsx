@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import posterAsset from '@/assets/showreel-poster.jpg.asset.json';
+import posterAsset from '@/assets/motion-showreel-thumbnail.png.asset.json';
 import { vimeoEmbedUrl } from '@/lib/vimeo';
 
 const SHOWREEL_URL = 'https://vimeo.com/share/bb974d24-383e-4625-95f4-4f8fca1f3d31';
-// Retrieved from Vimeo oEmbed for the canonical video behind the share link.
+// Custom showreel thumbnail supplied by the portfolio owner.
 const SHOWREEL_POSTER = posterAsset.url;
 
 export function MotionShowcase() {
@@ -17,9 +17,10 @@ export function MotionShowcase() {
 
   return (
     <section id="motion" className="py-12 sm:py-20" aria-labelledby="motion-heading">
-      <div className="max-w-2xl">
+      <div className="max-w-[1100px]">
         <span className="glass inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase text-cyan">MOTION PORTFOLIO</span>
         <h2 id="motion-heading" className="mt-4 text-3xl font-bold sm:text-4xl">Motion <span className="text-gradient">Showcase</span></h2>
+        <p className="mt-2 mb-6 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">Where strategic planning, paid media execution, data-backed performance, and creative craft come together in motion—capturing key career milestones and high-converting brand campaigns.</p>
       </div>
       <motion.div
         data-build-card
@@ -28,7 +29,7 @@ export function MotionShowcase() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.6 }}
-        className="motion-player glass gradient-border relative mx-auto mt-10 aspect-video w-full max-w-[1100px] rounded-2xl"
+        className="motion-player glass gradient-border relative mx-auto aspect-video w-full max-w-[1100px] rounded-2xl"
       >
         {playing && embed ? (
           <iframe src={embed} title="Aung Swam Pyae motion portfolio showreel" className="absolute inset-0 h-full w-full rounded-2xl border-0" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
