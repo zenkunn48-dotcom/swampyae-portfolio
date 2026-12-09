@@ -8,7 +8,6 @@ import { vimeoEmbedUrl } from '@/lib/vimeo';
 const SHOWREEL_URL = 'https://vimeo.com/share/bb974d24-383e-4625-95f4-4f8fca1f3d31';
 // Retrieved from Vimeo oEmbed for the canonical video behind the share link.
 const SHOWREEL_POSTER = posterAsset.url;
-const tools = ['After Effects', 'Premiere Pro', 'Freepik AI', 'CapCut'];
 
 export function MotionShowcase() {
   const [playing, setPlaying] = useState(false);
@@ -21,7 +20,6 @@ export function MotionShowcase() {
       <div className="max-w-2xl">
         <span className="glass inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase text-cyan">MOTION PORTFOLIO</span>
         <h2 id="motion-heading" className="mt-4 text-3xl font-bold sm:text-4xl">Motion <span className="text-gradient">Showcase</span></h2>
-        <p className="mt-3 text-base text-muted-foreground">A showreel of brand films, social video ads, and AI-assisted motion content crafted to stop the scroll and drive results.</p>
       </div>
       <motion.div
         data-build-card
@@ -46,9 +44,6 @@ export function MotionShowcase() {
           </div>
         )}
       </motion.div>
-      <ul className="mx-auto mt-5 flex max-w-[1100px] flex-wrap justify-center gap-2" aria-label="Motion production tools">
-        {tools.map(tool => <li key={tool} className="glass rounded-md px-3 py-1.5 font-mono text-[11px] text-muted-foreground">{tool}</li>)}
-      </ul>
     </section>
   );
 }
