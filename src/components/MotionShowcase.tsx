@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import posterAsset from '@/assets/motion-showreel-cover.png.asset.json';
+import posterAsset from '@/assets/motion-cover-dec10.webp.asset.json';
 import fallbackPosterAsset from '@/assets/motion-showreel-thumbnail.png.asset.json';
 import { vimeoEmbedUrl } from '@/lib/vimeo';
 
