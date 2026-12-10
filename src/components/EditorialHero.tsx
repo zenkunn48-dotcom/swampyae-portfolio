@@ -1,11 +1,9 @@
 import { ArrowRight, Sparkles, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PortfolioBuildIntro } from "@/components/PortfolioBuildIntro";
 
 export function EditorialHero() {
   return (
-    <div className="editorial-build-anchor"><div className="editorial-scene">
-      <PortfolioBuildIntro />
+    <div className="editorial-scene">
       <div className="editorial-topline">
         <span className="editorial-availability"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald" />Available for Management and Strategic Roles</span>
       </div>
@@ -27,6 +25,6 @@ export function EditorialHero() {
           <a href="#experience">Explore Portfolio <ArrowRight className="transition-transform group-hover:translate-x-1" /></a>
         </Button>
       </div>
-    </div></div>
+    </div>
   );
 }

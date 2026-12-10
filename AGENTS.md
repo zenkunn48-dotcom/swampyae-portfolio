@@ -3,4 +3,4 @@
 - Keep the editorial introduction in a dedicated browser-safe component using the existing portrait and an experience-section anchor; this isolates visual composition without altering portfolio content or integrations.
 - Keep portfolio analytics data in a browser-safe module and render charts in a dedicated component using the installed Recharts library; this separates verified summary values from illustrative trend series and keeps page composition focused.
 - Keep the AI capability visualizer in a dedicated browser-safe component with accessible design-system tabs and buttons; stack and node selections describe capabilities rather than execute real integrations.
-- Keep scroll-build choreography and overlay creation inside desktop-only useGSAP/matchMedia callbacks at 1024px and wider with cleanup; smaller screens show the final hero immediately and retain non-GSAP section fades and counters, avoiding mobile pinning and SSR animation registration.
+- Render the hero in its final state at every screen size and use non-GSAP section fades and counters; this preserves ordinary scrolling without intro pinning or wireframe overlays.
