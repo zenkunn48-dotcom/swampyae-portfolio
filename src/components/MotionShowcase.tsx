@@ -23,8 +23,6 @@ export function MotionShowcase() {
         <p className="mt-2 mb-6 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">Where strategic planning, paid media execution, data-backed performance, and creative craft come together in motion—capturing key career milestones and high-converting brand campaigns.</p>
       </div>
       <motion.div
-        data-build-card
-        data-build-label="Motion Showcase"
         initial={reducedMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
