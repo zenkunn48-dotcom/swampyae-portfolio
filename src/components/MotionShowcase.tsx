@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import posterAsset from '@/assets/motion-showreel-thumbnail.png.asset.json';
+import posterAsset from '@/assets/motion-showreel-cover.png.asset.json';
 import { vimeoEmbedUrl } from '@/lib/vimeo';
 
 const SHOWREEL_URL = 'https://vimeo.com/share/bb974d24-383e-4625-95f4-4f8fca1f3d31';
@@ -34,14 +34,14 @@ export function MotionShowcase() {
         {playing && embed ? (
           <iframe src={embed} title="Aung Swam Pyae motion portfolio showreel" className="absolute inset-0 h-full w-full rounded-2xl border-0" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
         ) : (
-          <div className="motion-poster absolute inset-0 overflow-hidden rounded-2xl">
-            {!posterFailed && <img src={SHOWREEL_POSTER} alt="Aung Swam Pyae motion showreel poster" loading="lazy" width={1280} height={720} className="absolute inset-0 h-full w-full object-cover" onError={() => setPosterFailed(true)} />}
+          <div className="motion-poster group absolute inset-0 overflow-hidden rounded-2xl">
+            {!posterFailed && <img src={SHOWREEL_POSTER} alt="Aung Swam Pyae motion showreel poster" loading="lazy" width={1920} height={1080} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-safe:group-focus-within:scale-[1.02]" onError={() => setPosterFailed(true)} />}
             <span className="motion-showreel-badge absolute left-4 top-4 rounded-md border border-border px-3 py-1.5 font-mono text-[10px] backdrop-blur-xl sm:left-6 sm:top-6">SHOWREEL</span>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Button variant="ghost" size="icon" aria-label="Play motion showreel" disabled={!embed} onClick={() => setPlaying(true)} className="motion-play h-16 w-16 rounded-full sm:h-20 sm:w-20">
+              <Button variant="ghost" aria-label="Play motion showreel" disabled={!embed} onClick={() => setPlaying(true)} className="absolute inset-0 h-full w-full rounded-2xl p-0 hover:bg-transparent">
+                <span className="motion-play flex h-16 w-16 items-center justify-center rounded-full sm:h-20 sm:w-20">
                 <Play className="ml-1 size-6 fill-current sm:size-7" aria-hidden="true" />
+                </span>
               </Button>
-            </div>
           </div>
         )}
       </motion.div>
