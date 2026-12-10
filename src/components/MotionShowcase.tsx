@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import posterAsset from '@/assets/motion-showreel-cover.png.asset.json';
+import fallbackPosterAsset from '@/assets/motion-showreel-thumbnail.png.asset.json';
 import { vimeoEmbedUrl } from '@/lib/vimeo';
 
 const SHOWREEL_URL = 'https://vimeo.com/share/bb974d24-383e-4625-95f4-4f8fca1f3d31';
@@ -11,9 +12,18 @@ const SHOWREEL_POSTER = posterAsset.url;
 
 export function MotionShowcase() {
   const [playing, setPlaying] = useState(false);
-  const [posterFailed, setPosterFailed] = useState(false);
+  const [posterSource, setPosterSource] = useState(SHOWREEL_POSTER);
+  const posterRef = useRef<HTMLImageElement>(null);
   const reducedMotion = useReducedMotion();
   const embed = vimeoEmbedUrl(SHOWREEL_URL);
+
+  useEffect(() => {
+    const image = posterRef.current;
+    // An eager SSR image can fail before React attaches its error handler.
+    if (image?.complete && image.naturalWidth === 0) {
+      setPosterSource(fallbackPosterAsset.url);
+    }
+  }, []);
 
   return (
     <section id="motion" className="py-12 sm:py-20" aria-labelledby="motion-heading">
@@ -33,7 +43,7 @@ export function MotionShowcase() {
           <iframe src={embed} title="Aung Swam Pyae motion portfolio showreel" className="absolute inset-0 h-full w-full rounded-2xl border-0" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
         ) : (
           <div className="motion-poster group absolute inset-0 overflow-hidden rounded-2xl">
-            {!posterFailed && <img src={SHOWREEL_POSTER} alt="Aung Swam Pyae motion showreel poster" loading="lazy" width={1920} height={1080} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-safe:group-focus-within:scale-[1.02]" onError={() => setPosterFailed(true)} />}
+            <img ref={posterRef} src={posterSource} alt="Aung Swam Pyae motion showreel poster" loading="eager" decoding="async" width={1920} height={1080} className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-safe:group-focus-within:scale-[1.02]" onError={() => { if (posterSource !== fallbackPosterAsset.url) setPosterSource(fallbackPosterAsset.url); }} />
             <span className="motion-showreel-badge absolute left-4 top-4 rounded-md border border-border px-3 py-1.5 font-mono text-[10px] backdrop-blur-xl sm:left-6 sm:top-6">SHOWREEL</span>
               <Button variant="ghost" aria-label="Play motion showreel" disabled={!embed} onClick={() => setPlaying(true)} className="absolute inset-0 h-full w-full rounded-2xl p-0 hover:bg-transparent">
                 <span className="motion-play flex h-16 w-16 items-center justify-center rounded-full sm:h-20 sm:w-20">
