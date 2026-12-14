@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import {
   Code,
@@ -6,7 +6,6 @@ import {
   Globe,
   Image,
   LayoutTemplate,
-  MousePointer2,
   Send,
   ShieldCheck,
   Sparkles,
@@ -61,7 +60,6 @@ const pulseY = [90, 90, 90, 90, 90, 90, 260, 260, 260, 260, 260];
 const pulseTimes = nodes.map((_, index) => index / (nodes.length - 1));
 const pulseOpacity = nodes.map((_, index) => index === 0 || index === nodes.length - 1 ? 0 : 1);
 const mobilePulseY = nodes.map((_, index) => index * 96);
-const INPUT_MESSAGE = '/post T1 | Content တွေ လမ်းပျောက်နေပြီလား?';
 
 function PulseFlash({ index, active, reducedMotion }: { index: number; active: boolean; reducedMotion: boolean }) {
   if (!active || reducedMotion) return null;
@@ -169,98 +167,6 @@ function WorkflowCanvas({ active, reducedMotion }: { active: boolean; reducedMot
   );
 }
 
-function TypingMessage({ reducedMotion }: { reducedMotion: boolean }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [length, setLength] = useState(reducedMotion ? INPUT_MESSAGE.length : 0);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setLength(INPUT_MESSAGE.length);
-      return;
-    }
-    if (!inView) return;
-    let current = 0;
-    const timer = window.setInterval(() => {
-      current += 1;
-      setLength(current);
-      if (current >= INPUT_MESSAGE.length) window.clearInterval(timer);
-    }, 38);
-    return () => window.clearInterval(timer);
-  }, [inView, reducedMotion]);
-
-  return <p ref={ref} className="case-myanmar case-chat-message">{INPUT_MESSAGE.slice(0, length)}<span className="case-type-caret" aria-hidden="true" /></p>;
-}
-
-function StepCards({ reducedMotion }: { reducedMotion: boolean }) {
-  return (
-    <div className="mt-6 grid gap-5 lg:grid-cols-3">
-      <motion.article
-        className="case-step-card"
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: reducedMotion ? 0 : 0.5 }}
-      >
-        <div className="case-step-heading"><span>1</span><h3>INPUT · ONE MESSAGE</h3></div>
-        <div className="case-chat-bubble">
-          <TypingMessage reducedMotion={reducedMotion} />
-        </div>
-        <p className="case-step-caption">Sent to the Apex Lab bot</p>
-      </motion.article>
-
-      <motion.article
-        className="case-step-card"
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.15 }}
-      >
-        <div className="case-step-heading"><span>2</span><h3>TELEGRAM PREVIEW</h3></div>
-        <div className="case-preview-layout">
-          <img src="/automation/preview.jpg" alt="Placeholder for an Apex Lab generated post preview" width={640} height={800} loading="lazy" />
-          <div className="case-preview-actions">
-            <div className="case-approve-wrap">
-              <button type="button" className="case-approve">Approve</button>
-              {!reducedMotion && <motion.span className="case-tap-ripple" animate={{ scale: [0.4, 1.8], opacity: [0.65, 0] }} transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }} aria-hidden="true" />}
-              {!reducedMotion && <MousePointer2 className="case-cursor" size={22} fill="currentColor" aria-hidden="true" />}
-            </div>
-            <button type="button">Edit caption</button>
-            <button type="button">Redo image</button>
-          </div>
-        </div>
-      </motion.article>
-
-      <motion.article
-        className="case-step-card"
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.3 }}
-      >
-        <div className="case-step-heading"><span>3</span><h3>OUTPUT · ON FACEBOOK</h3></div>
-        <div className="case-output-grid">
-          {[1, 2, 3, 4].map((number, index) => (
-            <motion.img
-              key={number}
-              src={`/automation/out-${number}.jpg`}
-              alt={`Placeholder ${number} for an Apex Lab published Facebook design`}
-              width={640}
-              height={800}
-              loading="lazy"
-              initial={reducedMotion ? false : { opacity: 0, x: 18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : 0.3 + index * 0.12 }}
-            />
-          ))}
-        </div>
-        <p className="case-step-caption">Branded caption + design, posted to the Apex Lab page and logged.</p>
-      </motion.article>
-    </div>
-  );
-}
-
 export function AutomationCaseStudy() {
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.08 });
@@ -274,7 +180,6 @@ export function AutomationCaseStudy() {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">One topic in Telegram becomes a branded Facebook post: AI writes the caption, makes the hero image and composes the design, then waits for approval before posting.</p>
       </div>
       <WorkflowCanvas active={inView} reducedMotion={reducedMotion} />
-      <StepCards reducedMotion={reducedMotion} />
     </section>
   );
 }
