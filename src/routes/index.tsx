@@ -17,6 +17,7 @@ import { MarketingAnalytics } from "@/components/MarketingAnalytics";
 import { StrategyProposals } from "@/components/StrategyProposals";
 import { MotionShowcase } from "@/components/MotionShowcase";
 import { AutomationWorkflows } from "@/components/AutomationWorkflows";
+import { AutomationCaseStudy } from "@/components/AutomationCaseStudy";
 import { EditorialHero } from "@/components/EditorialHero";
 import { Button } from "@/components/ui/button";
 
@@ -57,6 +58,7 @@ const nav = [
   { id: "about", label: "About Me" },
   { id: "services", label: "Services" },
   { id: "motion", label: "Motion" },
+  { id: "automation", label: "Automation" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
@@ -493,6 +495,7 @@ function Portfolio() {
 
         {/* Brands & Experience — Infinite Marquee */}
         <AutomationWorkflows />
+        <AutomationCaseStudy />
 
         <section id="brands" className="py-16">
           <SectionHead eyebrow="Collaborations" title="Brands & Experience" sub="Brands and organizations I've driven growth for across agency, retail, education, and corporate sectors." />

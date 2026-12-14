@@ -11,3 +11,4 @@
 - [x] Verify scroll completion, skip, reverse scrolling, reduced motion, height-only resize stability, and mobile/tablet/desktop layouts in automated Chromium checks.
 - [x] Remove the mobile/tablet scroll-build intro and hint, restore ordinary section fades, and retain desktop choreography unchanged.
 - [x] Remove the scroll-build intro, overlays, CSS, and unused GSAP dependencies everywhere while preserving ordinary fades, counters, and the carousel.
+- [x] Add the Apex Lab automation case study after AI & Automation Workflows, with animated desktop/mobile flows, three step cards, placeholders, and Automation navigation.
