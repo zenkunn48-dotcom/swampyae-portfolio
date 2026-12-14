@@ -3,9 +3,9 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { useReducedMotion } from "framer-motion";
 import {
   Menu, X, Sun, Moon, ArrowRight, Mail, Phone, MapPin,
-  Linkedin, Github, Facebook, Target, BarChart3, Search,
-  Palette, Calendar, Send, TrendingUp, Sparkles, Briefcase,
-  Globe, Building2, Share2, ShieldCheck, Lightbulb, Settings,
+  Linkedin, Github, Facebook, BarChart3, Search,
+  Palette, Send, TrendingUp, Sparkles, Briefcase,
+  Globe, Building2, Share2, ShieldCheck, Lightbulb,
   Download, Megaphone, LineChart, PenTool, Music, Pin, Tags,
   LayoutDashboard, Brush, Compass, MessageSquare, ShieldAlert,
   CheckCircle2,
@@ -56,20 +56,10 @@ export const Route = createFileRoute("/")({
 
 const nav = [
   { id: "about", label: "About Me" },
-  { id: "services", label: "Services" },
   { id: "motion", label: "Motion" },
   { id: "automation", label: "Automation" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
-];
-
-const services = [
-  { icon: Lightbulb, title: "Digital Strategy", desc: "Formulating robust digital strategies based on in-depth market research and trend analysis. Expert in audience segmentation to ensure brand objectives align with long-term growth." },
-  { icon: Target, title: "Paid Ads Campaign", desc: "Executing high-impact campaigns across Meta Ads and Google Ads. Leveraging advanced audience analysis, UTM tracking, and real-time optimization to maximize ROI and data-backed performance." },
-  { icon: BarChart3, title: "Analytics & Local SEO", desc: "Managing global and local visibility through Google Business Profile management. Advanced tracking setup using Google Tag Manager, GA4 behavioral data, and custom CRM dashboard integrations." },
-  { icon: Settings, title: "Marketing Automation & CMS", desc: "Designing lead-generation funnels and integrating automation workflows via HubSpot and Zapier. Seamless web development, optimization, and content updates on WordPress." },
-  { icon: Palette, title: "Creative Direction & Content Strategy", desc: "Developing targeted content strategies, copywriting frameworks, and content calendars. Overseeing visual asset creation using Adobe Illustrator, Photoshop, and Canva." },
-  { icon: Calendar, title: "Event Marketing & Execution", desc: "Directing the operational lifecycle of corporate events, from strategic planning and coordination to on-site execution, ensuring perfect alignment with marketing objectives." },
 ];
 
 const experience = [
@@ -415,34 +405,7 @@ function Portfolio() {
         <MotionShowcase />
 
 
-        {/* Services */}
-        <section id="services" className="relative py-20">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="ambient-blob animate-float-slow absolute -left-24 top-10 h-[360px] w-[360px] rounded-full opacity-20 blur-3xl"
-              style={{ background: "radial-gradient(closest-side, var(--violet), transparent)", animationDelay: "-3s", animationDuration: "20s" }} />
-            <div className="ambient-blob animate-float-reverse absolute -right-24 bottom-0 h-[320px] w-[320px] rounded-full opacity-[0.18] blur-3xl"
-              style={{ background: "radial-gradient(closest-side, var(--cyan), transparent)", animationDelay: "-9s", animationDuration: "25s" }} />
-          </div>
-          <SectionHead eyebrow="What I Do" title="Core Expertise & Services" sub="A full-stack marketing operator — from strategy and media buying to creative direction and event execution." />
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 90}>
-                <div className="glass gradient-border glow-hover group relative h-full overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:bg-white/[0.07] hover:border-white/25 hover:shadow-cyan-500/10">
-                  <div className="idle-float mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-white transition-transform duration-300 group-hover:scale-110"
-                    style={{ background: "linear-gradient(135deg, var(--violet), var(--cyan))", boxShadow: "0 10px 30px -10px color-mix(in oklab, var(--violet) 60%, transparent)", animationDelay: `${i * 0.4}s` }}>
-
-                    <s.icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-60"
-                    style={{ background: "radial-gradient(closest-side, var(--cyan), transparent)" }} />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
+        <section className="relative py-20">
           <Reveal>
             <div className="mt-16">
               <EcosystemLoop />
