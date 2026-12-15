@@ -5,3 +5,4 @@
 - Keep the AI capability visualizer in a dedicated browser-safe component with accessible design-system tabs and buttons; stack and node selections describe capabilities rather than execute real integrations.
 - Render the hero in its final state at every screen size and use non-GSAP section fades and counters; this preserves ordinary scrolling without intro pinning or wireframe overlays.
 - Keep the Apex Lab automation case study in its own browser-safe component with replaceable public preview images; its workflow and approval controls are illustrative, not live integrations.
+- Keep the Apex Lab Creative Studio case study in a dedicated browser-safe component with public placeholder images and one-shot Framer Motion sequences; its dashboard and approval interface are illustrative, not a live app.

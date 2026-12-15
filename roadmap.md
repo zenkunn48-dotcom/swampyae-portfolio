@@ -12,3 +12,4 @@
 - [x] Remove the mobile/tablet scroll-build intro and hint, restore ordinary section fades, and retain desktop choreography unchanged.
 - [x] Remove the scroll-build intro, overlays, CSS, and unused GSAP dependencies everywhere while preserving ordinary fades, counters, and the carousel.
 - [x] Add the Apex Lab automation case study after AI & Automation Workflows, with animated desktop/mobile flows, three step cards, placeholders, and Automation navigation.
+- [x] Add the Apex Lab Creative Studio case study below the automation workflow, with responsive dashboard and phone mockups, one-shot approval animation, reduced-motion support, and replaceable public images.

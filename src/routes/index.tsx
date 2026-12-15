@@ -18,6 +18,7 @@ import { StrategyProposals } from "@/components/StrategyProposals";
 import { MotionShowcase } from "@/components/MotionShowcase";
 import { AutomationWorkflows } from "@/components/AutomationWorkflows";
 import { AutomationCaseStudy } from "@/components/AutomationCaseStudy";
+import { CreativeStudioCaseStudy } from "@/components/CreativeStudioCaseStudy";
 import { EditorialHero } from "@/components/EditorialHero";
 import { Button } from "@/components/ui/button";
 
@@ -459,6 +460,7 @@ function Portfolio() {
         {/* Brands & Experience — Infinite Marquee */}
         <AutomationWorkflows />
         <AutomationCaseStudy />
+        <CreativeStudioCaseStudy />
 
         <section id="brands" className="py-16">
           <SectionHead eyebrow="Collaborations" title="Brands & Experience" sub="Brands and organizations I've driven growth for across agency, retail, education, and corporate sectors." />
