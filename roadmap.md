@@ -13,3 +13,5 @@
 - [x] Remove the scroll-build intro, overlays, CSS, and unused GSAP dependencies everywhere while preserving ordinary fades, counters, and the carousel.
 - [x] Add the Apex Lab automation case study after AI & Automation Workflows, with animated desktop/mobile flows, three step cards, placeholders, and Automation navigation.
 - [x] Add the Apex Lab Creative Studio case study below the automation workflow, with responsive dashboard and phone mockups, one-shot approval animation, reduced-motion support, and replaceable public images.- [x] Replace the fourth Creative Studio weekly placeholder with the newly supplied fifth image.
+
+- [ ] Fit the desktop automation workflow into six-column rows and reposition its connectors and labels on resize.
