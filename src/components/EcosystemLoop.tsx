@@ -80,7 +80,7 @@ export function EcosystemLoop({ name = "Swam Pyae" }: { initials?: string; name?
             </filter>
           </defs>
 
-          <ellipse cx="400" cy="210" rx="360" ry="190" fill="url(#loop-halo)" />
+          <ellipse cx="400" cy="210" rx="360" ry="190" fill="none" />
 
           <path
             d={FIG8}
@@ -97,7 +97,7 @@ export function EcosystemLoop({ name = "Swam Pyae" }: { initials?: string; name?
             stroke="url(#loop-comet)"
             strokeWidth="4"
             strokeLinecap="round"
-            filter="url(#loop-blur)"
+            filter="none"
           />
           <path
             className="loop-comet"
@@ -118,8 +118,8 @@ export function EcosystemLoop({ name = "Swam Pyae" }: { initials?: string; name?
           style={{
             fontSize: "clamp(9px, 2.4cqw, 15px)",
             padding: "0.7em 1.4em",
-            background: "linear-gradient(135deg, var(--violet), var(--cyan))",
-            boxShadow: "0 10px 40px -10px color-mix(in oklab, var(--violet) 70%, transparent)",
+            background: "var(--primary)",
+            boxShadow: "var(--card-shadow)",
           }}
         >
           {name}

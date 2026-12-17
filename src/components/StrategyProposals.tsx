@@ -32,7 +32,7 @@ export function StrategyProposals() {
             viewport={{ once: true, amount: 0.25 }}
             whileHover={reduceMotion ? undefined : { y: -8 }}
             transition={{ type: "spring", stiffness: 90, damping: 16 }}
-            className="group glass-panel rounded-3xl border border-white/15 bg-slate-900/40 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl transition-all duration-300 ease-out hover:border-white/30 hover:bg-white/[0.08] hover:shadow-cyan-500/10 sm:p-8"
+            className="group glass-panel rounded-3xl border border-border bg-card p-6 shadow-sm  backdrop-blur-none transition-all duration-300 ease-out hover:border-border hover:bg-card  sm:p-8"
           >
             <div className="flex items-center justify-center overflow-hidden rounded-2xl px-2 py-4">
               <img
@@ -45,8 +45,8 @@ export function StrategyProposals() {
                 style={{ animationDelay: `${index * -1.6}s` }}
               />
             </div>
-            <figcaption className="mt-4 flex items-center gap-3 border-t border-white/10 pt-4">
-              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[var(--cyan)] to-[var(--violet)]" aria-hidden />
+            <figcaption className="mt-4 flex items-center gap-3 border-t border-border pt-4">
+              <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden />
               <span className="text-sm font-semibold tracking-wide text-foreground sm:text-base">{proposal.title}</span>
             </figcaption>
           </motion.figure>
