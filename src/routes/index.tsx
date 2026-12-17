@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { MetricCount, ScrollProgress, usePortfolioMotion } from "@/components/PortfolioMotion";
 import {
   Menu, X, Sun, Moon, ArrowRight, Mail, Phone, MapPin,
   Linkedin, Github, Facebook, BarChart3, Search,
@@ -8,7 +9,7 @@ import {
   Globe, Building2, Share2, ShieldCheck, Lightbulb,
   Download, Megaphone, LineChart, PenTool, Music, Pin, Tags,
   LayoutDashboard, Brush, Compass, MessageSquare, ShieldAlert,
-  CheckCircle2,
+  CheckCircle2, Play, Pause,
 } from "lucide-react";
 import { Magnetic } from "@/components/Magnetic";
 import { EcosystemLoop } from "@/components/EcosystemLoop";
@@ -180,65 +181,9 @@ const freelanceProjects = [
   },
 ];
 
-// ---------- Animation Helpers ----------
-function useInView<T extends HTMLElement>(opts: IntersectionObserverInit = { threshold: 0.2 }) {
-  const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const obs = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting);
-    }, opts);
-
-    obs.observe(el);
-    return () => obs.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return { ref, inView };
-}
-
+// ---------- Shared, typography-neutral motion ----------
 function Reveal({ children, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    if (inView) setEntered(true);
-  }, [inView]);
-  return <div ref={ref} className={`original-reveal ${entered ? "original-reveal-visible" : ""} ${className}`}>{children}</div>;
-}
-
-function AnimatedCounter({ value, duration = 1500 }: { value: string; duration?: number }) {
-  const { ref, inView } = useInView<HTMLSpanElement>({ threshold: 0.4 });
-  const [display, setDisplay] = useState("0");
-  const completed = useRef(false);
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion) { setDisplay(value); return; }
-    if (!inView || completed.current) return;
-    const match = value.match(/^([\d.]+)(.*)$/);
-    if (!match) { setDisplay(value); return; }
-    const target = parseFloat(match[1]);
-    const suffix = match[2];
-    const decimals = (match[1].split(".")[1] || "").length;
-    const start = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const current = target * eased;
-      setDisplay(current.toFixed(decimals) + suffix);
-      if (p < 1) raf = requestAnimationFrame(tick);
-      else completed.current = true;
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, value, duration, reducedMotion]);
-
-  return <span ref={ref}>{reducedMotion ? value : display}</span>;
+  return <div data-motion-reveal className={className}>{children}</div>;
 }
 
 function FreelanceLogo({ name, src }: { name: string; src: string }) {
@@ -270,6 +215,11 @@ function FreelanceLogo({ name, src }: { name: string; src: string }) {
 
 
 function Portfolio() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  usePortfolioMotion(pageRef);
+  const reduced = useReducedMotion();
+  const [activeSection, setActiveSection] = useState("about");
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
   const [sent, setSent] = useState(false);
@@ -279,8 +229,24 @@ function Portfolio() {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
+  useEffect(() => {
+    const update = () => {
+      let current = "about";
+      for (const link of nav) {
+        const section = document.getElementById(link.id);
+        if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = link.id;
+      }
+      setActiveSection(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+  }, []);
+
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (document.documentElement.classList.contains("portfolio-smooth")) window.dispatchEvent(new CustomEvent("portfolio:navigate", { detail: id }));
+    else document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
     setOpen(false);
   };
 
@@ -292,7 +258,9 @@ function Portfolio() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div ref={pageRef} className="portfolio-page relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      <ScrollProgress />
+      <div className="portfolio-grain" aria-hidden="true" />
       {/* Floating background blobs */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="ambient-blob animate-float-slow absolute -top-40 -left-40 h-[520px] w-[520px] rounded-full opacity-40 blur-3xl"
@@ -320,13 +288,14 @@ function Portfolio() {
           </button>
           <nav className="hidden items-center gap-3 md:flex lg:gap-7">
             {nav.map(n => (
-              <button key={n.id} onClick={() => scrollTo(n.id)} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+              <button key={n.id} onClick={() => scrollTo(n.id)} className="portfolio-nav-link text-sm font-medium text-muted-foreground transition-colors hover:text-foreground" aria-current={activeSection === n.id ? "location" : undefined}>
+                {activeSection === n.id && <motion.span layoutId="active-navigation" className="portfolio-nav-pill" transition={{ duration: reduced ? 0 : 0.25 }} aria-hidden="true" />}
                 {n.label}
               </button>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Magnetic strength={18}>
+            <Magnetic strength={6}>
               <a
  href="https://drive.google.com/drive/folders/1hbJ5HUWvG40tVizofBPtg48j5oOUIppD?usp=sharing"
                 target="_blank"
@@ -372,11 +341,11 @@ function Portfolio() {
         <section id="about" className="editorial-section">
           <EditorialHero />
           <div className="editorial-summary">
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p data-motion-reveal className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
               I am Aung Swam Pyae. A results-driven Digital Marketing Senior Supervisor with nearly 4 years of hands-on experience orchestrating high-impact, multi-channel growth strategies. I specialize in driving brand visibility and maximizing ROI through data-backed decision-making, conversion optimization, and innovative content marketing.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <Magnetic strength={22}>
+              <Magnetic strength={6}>
                 <Button asChild variant="outline" className="glass border-border text-foreground hover:bg-accent/10 hover:text-foreground">
                   <a href="https://apexlabdigitalmarketingservice.lovable.app" target="_blank" rel="noopener noreferrer">Explore Services <ArrowRight /></a>
                 </Button>
@@ -392,8 +361,8 @@ function Portfolio() {
               { n: "4+ Years", l: "Enterprise Marketing Experience" },
             ].map((s, i) => (
               <Reveal key={s.l} delay={i * 100}>
-                <div className="glass gradient-border idle-glow flex h-full flex-col items-center rounded-3xl p-4 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-foreground/5">
-                  <div className="text-foreground text-2xl font-extrabold sm:text-3xl border-b-2 border-primary"><AnimatedCounter value={s.n} /></div>
+                <div data-motion-card className="glass gradient-border idle-glow flex h-full flex-col items-center rounded-3xl p-4 text-center transition-all duration-300 ease-out hover:bg-foreground/5">
+                  <div className="text-foreground text-2xl font-extrabold sm:text-3xl border-b-2 border-primary"><MetricCount value={s.n} /></div>
                   <div className="mt-2 text-[11px] font-medium uppercase leading-snug text-muted-foreground">{s.l}</div>
                 </div>
               </Reveal>
@@ -421,7 +390,7 @@ function Portfolio() {
           <div className="mt-10 grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             {toolStack.map((cat, i) => (
               <Reveal key={cat.title} delay={i * 100}>
-                <div className="glass gradient-border group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:bg-card hover:border-border ">
+                <div data-motion-card className="glass gradient-border group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out  hover:bg-card hover:border-border ">
                   <div
                     className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl text-accent-text transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3"
                     style={{
@@ -467,9 +436,9 @@ function Portfolio() {
           <SectionHead eyebrow="Collaborations" title="Brands & Experience" sub="Brands and organizations I've driven growth for across agency, retail, education, and corporate sectors." />
           <Reveal>
             <div className="glass-panel relative mt-10 overflow-hidden rounded-3xl py-8 transition-all duration-300 ease-out hover:bg-card">
-              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-background to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-background to-transparent" />
-              <div className="marquee-track flex w-max items-center">
+              
+              
+              <div className="marquee-track flex w-max items-center" style={{ animationPlayState: marqueePaused || reduced ? "paused" : undefined }}>
                 {[0, 1].map((dup) => (
                   <div key={dup} aria-hidden={dup === 1} className="flex shrink-0 items-center gap-8 pr-8 md:gap-14 md:pr-14">
                     {brands.map((b) => (
@@ -478,14 +447,14 @@ function Portfolio() {
                           src={b.url}
                           alt={`${b.name} logo`}
                           loading="lazy"
-                          className="h-16 w-16 rounded-2xl border border-border bg-card object-contain p-1 opacity-80 shadow-sm  backdrop-blur-none transition-all duration-300 ease-out group-hover:scale-110 group-hover:opacity-100 group-hover:border-border group-hover:bg-card  sm:h-20 sm:w-20 md:h-24 md:w-24"
+                          className="brand-logo h-16 w-16 rounded-2xl border border-border bg-card object-contain p-1 opacity-80 shadow-sm  backdrop-blur-none transition-all duration-300 ease-out group-hover:scale-[1.04] group-hover:opacity-100 group-hover:border-border group-hover:bg-card  sm:h-20 sm:w-20 md:h-24 md:w-24"
                         />
                       </div>
                     ))}
                   </div>
                 ))}
               </div>
-
+              <button type="button" className="marquee-control" onClick={() => setMarqueePaused(current => !current)} aria-label={marqueePaused ? "Play brand marquee" : "Pause brand marquee"}>{marqueePaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</button>
             </div>
           </Reveal>
         </section>
@@ -503,7 +472,7 @@ function Portfolio() {
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {freelanceProjects.map((p, i) => (
               <Reveal key={p.id} delay={i * 120}>
-                <div className="glass gradient-border glow-hover group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:bg-card hover:border-border ">
+                <div data-motion-card className="glass gradient-border glow-hover group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-300 ease-out   hover:bg-card hover:border-border ">
                   <div className="flex items-start justify-between gap-3">
                     <FreelanceLogo name={p.name} src={p.logo} />
                     {p.location && (
@@ -565,7 +534,7 @@ function Portfolio() {
                 { icon: Phone, label: "Phone", value: "09 755 158 687", href: "tel:+95755158687" },
                 { icon: MapPin, label: "Address", value: "13 Quarters, Hlaing Township, Yangon" },
               ].map(c => (
-                <a key={c.label} href={c.href} className="glass gradient-border glow-hover flex items-start gap-4 rounded-3xl p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-card hover:border-border ">
+                <a data-motion-reveal data-motion-card key={c.label} href={c.href} className="glass gradient-border glow-hover flex items-start gap-4 rounded-3xl p-5 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-card hover:border-border ">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-accent-text shadow-sm "
                     style={{ background: "var(--icon-surface)" }}>
                     <c.icon className="h-5 w-5" />
@@ -577,7 +546,7 @@ function Portfolio() {
                 </a>
               ))}
             </div>
-            <form onSubmit={onSubmit} className="glass gradient-border space-y-4 rounded-3xl p-6 shadow-sm  lg:col-span-3">
+            <form data-motion-reveal onSubmit={onSubmit} className="glass gradient-border space-y-4 rounded-3xl p-6 shadow-sm  lg:col-span-3">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Full Name" name="name" />
                 <Field label="Email Address" name="email" type="email" />
@@ -596,7 +565,7 @@ function Portfolio() {
         </section>
 
         <footer className="mt-10 border-t border-border py-8">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div data-motion-reveal className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm text-muted-foreground">© 2026 Aung Swam Pyae. All rights reserved.</p>
             <div className="flex items-center gap-2">
               {[Linkedin, Github, Facebook].map((I, i) => (
@@ -615,11 +584,11 @@ function Portfolio() {
 function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; sub: string }) {
   return (
     <div className="max-w-2xl">
-      <div className="section-eyebrow glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan transition-all duration-300 ease-out hover:bg-card hover:border-border">
+      <div data-motion-reveal className="section-eyebrow glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan transition-all duration-300 ease-out hover:bg-card hover:border-border">
         {eyebrow}
       </div>
-      <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title.slice(0, title.lastIndexOf(" ") + 1)}<span className="text-accent-text">{title.slice(title.lastIndexOf(" ") + 1)}</span></h2>
-      <p className="mt-3 text-base text-muted-foreground">{sub}</p>
+      <h2 data-motion-reveal className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{title.slice(0, title.lastIndexOf(" ") + 1)}<span className="text-accent-text">{title.slice(title.lastIndexOf(" ") + 1)}</span></h2>
+      <p data-motion-reveal className="mt-3 text-base text-muted-foreground">{sub}</p>
     </div>
   );
 }

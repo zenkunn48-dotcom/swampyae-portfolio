@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import * as React from "react";
 
 type MagneticProps = {
@@ -17,12 +17,13 @@ type MagneticProps = {
  */
 export function Magnetic({
   children,
-  strength = 20,
+  strength = 6,
   radius = 140,
   className,
   as = "span",
 }: MagneticProps) {
   const ref = React.useRef<HTMLDivElement | null>(null);
+  const reduced = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -41,7 +42,7 @@ export function Magnetic({
   }, []);
 
   const handleMove = (e: React.MouseEvent) => {
-    if (!enabled || !ref.current) return;
+    if (!enabled || reduced || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -49,8 +50,12 @@ export function Magnetic({
     const dy = e.clientY - cy;
     const dist = Math.hypot(dx, dy);
     const falloff = Math.max(0, 1 - dist / radius);
-    x.set((dx / (rect.width / 2)) * strength * falloff);
-    y.set((dy / (rect.height / 2)) * strength * falloff);
+    const limit = Math.min(6, strength);
+    const ox = (dx / (rect.width / 2)) * limit * falloff;
+    const oy = (dy / (rect.height / 2)) * limit * falloff;
+    const factor = Math.min(1, limit / (Math.hypot(ox, oy) || 1));
+    x.set(ox * factor);
+    y.set(oy * factor);
   };
 
   const handleLeave = () => {
@@ -65,7 +70,7 @@ export function Magnetic({
       ref={ref as never}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      style={{ x: sx, y: sy, display: "inline-block" }}
+      style={{ x: reduced ? 0 : sx, y: reduced ? 0 : sy, display: "inline-block" }}
       className={className}
     >
       {children}
