@@ -12,10 +12,9 @@ export function MetricCount({ value, active, duration = 1.5 }: { value: string; 
   const completed = useRef(false);
   useEffect(() => {
     if (!(active ?? entered) || completed.current) return;
-    completed.current = true;
-    if (reduced) { setDisplay(value); return; }
+    if (reduced) { completed.current = true; setDisplay(value); return; }
     const match = value.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
-    if (!match) return;
+    if (!match) { completed.current = true; return; }
     const prefix = match[1] ?? '';
     const number = match[2] ?? '0';
     const suffix = match[3] ?? '';
@@ -23,7 +22,7 @@ export function MetricCount({ value, active, duration = 1.5 }: { value: string; 
     const controls = animate(0, Number(number), {
       duration, ease: portfolioEase,
       onUpdate: current => setDisplay(prefix + current.toFixed(decimals) + suffix),
-      onComplete: () => setDisplay(value),
+      onComplete: () => { completed.current = true; setDisplay(value); },
     });
     return () => controls.stop();
   }, [active, entered, reduced, value, duration]);

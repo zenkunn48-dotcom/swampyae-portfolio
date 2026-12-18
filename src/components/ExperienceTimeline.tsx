@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useCallback, useEffect, useState, useRef, type ReactNode } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll } from "framer-motion";
 import { Briefcase, ChevronLeft, ChevronRight, ImageIcon, Target, X } from "lucide-react";
+import { portfolioEase } from "@/components/PortfolioMotion";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 export type ExperienceItem = {
@@ -102,6 +103,7 @@ export const experienceSlidesMap: Record<string, string[]> = {
 };
 
 function SlideViewer({ item }: { item: ExperienceItem }) {
+  const reduced = useReducedMotion();
   const slides = experienceSlidesMap[item.id] ?? [];
   const [index, setIndex] = useState(0);
   const total = slides.length;
@@ -121,9 +123,9 @@ function SlideViewer({ item }: { item: ExperienceItem }) {
               src={slides[index]}
               alt={`${item.role} at ${item.company} — portfolio slide ${index + 1}`}
               loading="lazy"
-              initial={{ opacity: 0, scale: 0.98 }}
+              initial={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
+              exit={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="max-h-[46vh] w-full object-contain"
             />
@@ -190,11 +192,12 @@ function SlideViewer({ item }: { item: ExperienceItem }) {
 }
 
 function SlidePopup({ item, onClose }: { item: ExperienceItem; onClose: () => void }) {
+  const reduced = useReducedMotion();
   const slides = experienceSlidesMap[item.id] ?? [];
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-3 pt-14 sm:items-center sm:p-6"
+      data-lenis-prevent className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-3 pt-14 sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -205,10 +208,10 @@ function SlidePopup({ item, onClose }: { item: ExperienceItem; onClose: () => vo
         onClick={onClose}
       />
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 12 }}
+        initial={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 8 }}
-        transition={{ type: "spring", stiffness: 260, damping: 24 }}
+        exit={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
+        transition={{ duration: 0.25, ease: portfolioEase }}
         className="glass-panel glow-ring relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl sm:max-h-[88vh]"
       >
         {/* Sticky header bar */}
@@ -286,9 +289,23 @@ function SlidePopup({ item, onClose }: { item: ExperienceItem; onClose: () => vo
   );
 }
 
+function TimelineEntry({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const entered = useInView(ref, { once: true, amount: 0.2 });
+  return <div ref={ref} data-motion-reveal className="relative pl-12 sm:pl-16">
+    <div aria-hidden="true" className="journey-dot absolute left-4 top-6 h-4 w-4 -translate-x-1/2 overflow-hidden rounded-full sm:left-6">
+      <motion.span className="journey-dot-fill" initial={{ opacity: 0 }} animate={{ opacity: entered ? 1 : 0 }} transition={{ duration: 0.6, ease: portfolioEase }} />
+    </div>
+    {children}
+  </div>;
+}
+
 export function ExperienceTimeline() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const isMobile = useIsMobile();
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 80%", "end 70%"] });
 
   const active = experienceTimeline.find((e) => e.id === activeId) ?? null;
 
@@ -311,15 +328,8 @@ export function ExperienceTimeline() {
   }, [activeId]);
 
   return (
-    <div className="relative mt-12">
-      <div
-        aria-hidden
-        className="absolute left-4 top-0 bottom-0 w-px sm:left-6"
-        style={{
-          background: "var(--border)",
-          boxShadow: "0 0 12px color-mix(in oklab, var(--violet) 70%, transparent), 0 0 24px color-mix(in oklab, var(--cyan) 40%, transparent)",
-        }}
-      />
+    <div ref={timelineRef} className="relative mt-12">
+      <motion.div aria-hidden="true" className="absolute left-4 top-0 bottom-0 w-px sm:left-6" style={{ background: "var(--border)", scaleY: reduced ? 1 : scrollYProgress, transformOrigin: "top" }} />
 
       <div className="flex flex-col gap-8">
         {experienceTimeline.map((e, i) => {
@@ -327,23 +337,13 @@ export function ExperienceTimeline() {
           const count = (experienceSlidesMap[e.id] ?? []).length;
           const hasSlides = count > 0;
           return (
-            <div key={e.id} className="relative pl-12 sm:pl-16">
-              <div
-                aria-hidden
-                className="absolute left-4 top-6 h-4 w-4 -translate-x-1/2 rounded-full sm:left-6"
-                style={{
-                  background: "var(--primary)",
-                  boxShadow:
-                    "0 0 0 4px color-mix(in oklab, var(--background) 80%, transparent), 0 0 20px color-mix(in oklab, var(--violet) 80%, transparent), 0 0 40px color-mix(in oklab, var(--cyan) 60%, transparent)",
-                }}
-              />
+            <TimelineEntry key={e.id}>
               <motion.button
                 type="button"
                 disabled={!hasSlides}
                 aria-haspopup={hasSlides ? "dialog" : undefined}
                 onClick={() => hasSlides && open(e.id)}
-                whileHover={hasSlides ? { y: -4 } : undefined}
-                transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                data-motion-card
                 className={`glass gradient-border group relative w-full overflow-hidden rounded-3xl p-6 text-left transition-all duration-300 ease-out hover:bg-card hover:border-border sm:p-7 ${hasSlides ? "glow-hover cursor-pointer" : "cursor-default"} ${primary ? "glow-ring" : ""}`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -385,7 +385,7 @@ export function ExperienceTimeline() {
                   style={{ background: "radial-gradient(closest-side, var(--cyan), transparent)" }}
                 />
               </motion.button>
-            </div>
+            </TimelineEntry>
           );
         })}
       </div>

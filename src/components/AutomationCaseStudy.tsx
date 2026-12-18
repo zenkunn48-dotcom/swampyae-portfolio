@@ -100,7 +100,7 @@ function NodeCard({ node, index, active, reducedMotion, mobile = false }: { node
 
 function WorkflowCanvas({ active, reducedMotion }: { active: boolean; reducedMotion: boolean }) {
   return (
-    <div className="case-window">
+    <div data-motion-reveal data-motion-card className="case-window">
       <div className="case-window-bar">
         <div className="case-traffic" aria-hidden="true"><span /><span /><span /></div>
         <p>n8n · Workflow — Apex Lab Content Automation</p>
@@ -169,15 +169,15 @@ function WorkflowCanvas({ active, reducedMotion }: { active: boolean; reducedMot
 
 export function AutomationCaseStudy() {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.08 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.2 });
   const reducedMotion = useReducedMotion() ?? false;
 
   return (
     <section ref={sectionRef} id="automation" className="automation-case py-12 sm:py-20" aria-labelledby="automation-case-heading">
       <div className="mb-8 max-w-4xl">
-        <span className="case-eyebrow">AUTOMATION CASE · BUILT WITH n8n</span>
-        <h2 id="automation-case-heading" className="mt-3 text-3xl font-bold sm:text-4xl">Apex Lab — <span className="case-title-accent">AI Content Automation</span></h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">One topic in Telegram becomes a branded Facebook post: AI writes the caption, makes the hero image and composes the design, then waits for approval before posting.</p>
+        <span data-motion-reveal className="case-eyebrow">AUTOMATION CASE · BUILT WITH n8n</span>
+        <h2 data-motion-reveal id="automation-case-heading" className="mt-3 text-3xl font-bold sm:text-4xl">Apex Lab — <span className="case-title-accent">AI Content Automation</span></h2>
+        <p data-motion-reveal className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">One topic in Telegram becomes a branded Facebook post: AI writes the caption, makes the hero image and composes the design, then waits for approval before posting.</p>
       </div>
       <WorkflowCanvas active={inView} reducedMotion={reducedMotion} />
     </section>

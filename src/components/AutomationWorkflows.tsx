@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Code2, GitBranch, Layers3, Search, Workflow, Zap } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { portfolioEase } from '@/components/PortfolioMotion';
 import { cn } from '@/lib/utils';
 
 const nodes = {
@@ -24,25 +25,27 @@ export function AutomationWorkflows() {
   const [selected, setSelected] = useState<NodeKey | null>(null);
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { amount: 0.08 });
+  const inView = useInView(sectionRef, { amount: 0.2 });
 
   return (
-    <motion.section ref={sectionRef} id="ai-workflows" className={cn('py-12 sm:py-20', !inView && 'automation-paused')} aria-labelledby="automation-heading" initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: reduceMotion ? 0 : 0.6 }}>
+    <motion.section ref={sectionRef} id="ai-workflows" className={cn('py-12 sm:py-20', !inView && 'automation-paused')} aria-labelledby="automation-heading">
       <div className="mb-8">
-        <span className="text-sm font-medium text-cyan">Intelligence & Execution</span>
-        <h2 id="automation-heading" className="mt-3 text-3xl font-bold sm:text-4xl">AI & Automation Workflows</h2>
+        <span data-motion-reveal className="text-sm font-medium text-cyan">Intelligence & Execution</span>
+        <h2 data-motion-reveal id="automation-heading" className="mt-3 text-3xl font-bold sm:text-4xl">AI & Automation Workflows</h2>
       </div>
-      <Tabs value={active} onValueChange={value => { setActive(value); setSelected(null); }} className="automation-shell">
+      <Tabs value={active} onValueChange={value => { setActive(value); setSelected(null); }} className="automation-shell" data-motion-reveal>
         <div className="automation-toolbar">
           <TabsList aria-label="AI and automation stacks" className="automation-tabs">
             {stacks.map(stack => <TabsTrigger key={stack.id} value={stack.id} className="automation-tab">{stack.tab}</TabsTrigger>)}
           </TabsList>
           <span className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex"><GitBranch size={14} /> Connected capabilities</span>
         </div>
-        {stacks.map(stack => (
-          <TabsContent key={stack.id} value={stack.id} className="m-0">
+        <AnimatePresence mode="wait" initial={false}>
+        {stacks.filter(stack => stack.id === active).map(stack => (
+          <motion.div key={stack.id} initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }} transition={{ duration: 0.25, ease: portfolioEase }}>
+          <TabsContent forceMount value={stack.id} className="m-0">
             <div className="automation-content">
-              <motion.div key={`${stack.id}-${selected}`} initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.3 }} className="automation-copy" aria-live="polite">
+              <motion.div key={`${stack.id}-${selected}`} initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: portfolioEase }} className="automation-copy" aria-live="polite">
                 <span className="text-xs font-medium text-cyan">{stack.eyebrow}</span>
                 <h3 className="mt-4 text-2xl font-semibold leading-snug">{selected ? nodes[selected].name : stack.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{selected ? nodes[selected].detail : stack.description}</p>
@@ -65,7 +68,9 @@ export function AutomationWorkflows() {
               </div>
             </div>
           </TabsContent>
+          </motion.div>
         ))}
+        </AnimatePresence>
       </Tabs>
     </motion.section>
   );

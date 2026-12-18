@@ -19,19 +19,16 @@ export function StrategyProposals() {
   return (
     <section id="proposals" className="py-12 sm:py-20" aria-labelledby="proposals-heading">
       <div className="mb-8">
-        <span className="text-sm font-medium text-cyan">Proposals & Planning</span>
-        <h2 id="proposals-heading" className="mt-3 text-3xl font-bold sm:text-4xl">Strategy & Proposals</h2>
+        <span data-motion-reveal className="text-sm font-medium text-cyan">Proposals & Planning</span>
+        <h2 data-motion-reveal id="proposals-heading" className="mt-3 text-3xl font-bold sm:text-4xl">Strategy & Proposals</h2>
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2" style={{ perspective: "1400px" }}>
         {proposals.map((proposal, index) => (
           <motion.figure
             key={proposal.title}
-            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 70, rotateX: 14, rotateY: index === 0 ? 12 : -12 }}
-            whileInView={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, rotateX: 0, rotateY: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            whileHover={reduceMotion ? undefined : { y: -8 }}
-            transition={{ type: "spring", stiffness: 90, damping: 16 }}
+            data-motion-reveal
+            data-motion-card
             className="group glass-panel rounded-3xl border border-border bg-card p-6 shadow-sm  backdrop-blur-none transition-all duration-300 ease-out hover:border-border hover:bg-card  sm:p-8"
           >
             <div className="flex items-center justify-center overflow-hidden rounded-2xl px-2 py-4">
@@ -41,7 +38,7 @@ export function StrategyProposals() {
                 loading="lazy"
                 width={529}
                 height={402}
-                className="idle-float w-full max-w-sm drop-shadow-2xl transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                className="w-full max-w-sm drop-shadow-2xl transition-transform duration-300 ease-out "
                 style={{ animationDelay: `${index * -1.6}s` }}
               />
             </div>
@@ -53,7 +50,7 @@ export function StrategyProposals() {
         ))}
       </div>
 
-      <p className="mx-auto mt-10 max-w-3xl text-base leading-relaxed text-muted-foreground">
+      <p data-motion-reveal className="mx-auto mt-10 max-w-3xl text-base leading-relaxed text-muted-foreground">
         Extensive experience managing complex Projects, encompassing the development of precise{" "}
         <strong className="font-semibold text-foreground">Proposals</strong> for{" "}
         <strong className="font-semibold text-foreground">Market Targeting</strong>,{" "}

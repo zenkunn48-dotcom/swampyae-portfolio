@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { portfolioEase } from '@/components/PortfolioMotion';
 import {
   Bot,
   CalendarDays,
@@ -36,7 +37,7 @@ const weekPosts = [
 
 export function CreativeStudioCaseStudy() {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.2 });
   const reducedMotion = useReducedMotion() ?? false;
   const [approved, setApproved] = useState(false);
   const showApproved = approved || reducedMotion;
@@ -56,31 +57,22 @@ export function CreativeStudioCaseStudy() {
       <div className="creative-studio-layout">
         <div className="creative-studio-copy">
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: reducedMotion ? 0 : 0.5 }}
           >
-            <span className="studio-eyebrow">CASE STUDY · AI CONTENT AUTOMATION WEB APP</span>
-            <h2 id="creative-studio-heading" className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
+            <span data-motion-reveal className="studio-eyebrow">CASE STUDY · AI CONTENT AUTOMATION WEB APP</span>
+            <h2 data-motion-reveal id="creative-studio-heading" className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
               Apex Lab <span className="studio-title-accent">Creative Studio</span>
             </h2>
           </motion.div>
 
           <motion.div
-            className="studio-copy-block"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.12 }}
+            className="studio-copy-block" data-motion-reveal
           >
             <h3>PROBLEM</h3>
             <p>Publishing on-brand Facebook content every day took hours of manual writing, design and approval work.</p>
           </motion.div>
 
           <motion.div
-            className="studio-copy-block"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.2 }}
+            className="studio-copy-block" data-motion-reveal
           >
             <h3>SOLUTION</h3>
             <p>A private web app that runs the whole content process automatically. It plans topics, writes Myanmar captions, creates branded designs, and sends each finished post to the owner's phone for one-tap approval.</p>
@@ -92,9 +84,9 @@ export function CreativeStudioCaseStudy() {
               {highlights.map((highlight, index) => (
                 <motion.li
                   key={highlight}
-                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: reducedMotion ? 0 : 24 }}
                   animate={inView ? { opacity: 1, y: 0 } : undefined}
-                  transition={{ duration: reducedMotion ? 0 : 0.4, delay: reducedMotion ? 0 : 0.3 + index * 0.09 }}
+                  transition={{ duration: 0.6, ease: portfolioEase, delay: index * 0.08 }}
                 >
                   <span className="studio-check"><Check size={14} strokeWidth={3} aria-hidden="true" /></span>
                   <span>{highlight}</span>
@@ -106,10 +98,10 @@ export function CreativeStudioCaseStudy() {
 
         <div className="studio-visual" role="group" aria-label="Apex Lab Creative Studio dashboard and mobile approval preview">
           <motion.div
-            className="studio-browser"
-            initial={reducedMotion ? false : { opacity: 0, x: 48 }}
-            animate={inView ? { opacity: 1, x: 0 } : undefined}
-            transition={{ duration: reducedMotion ? 0 : 0.65, delay: reducedMotion ? 0 : 0.18 }}
+            data-motion-card className="studio-browser"
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.6, ease: portfolioEase, delay: 0.32 }}
           >
             <div className="studio-browser-bar">
               <div className="studio-browser-dots" aria-hidden="true"><span /><span /><span /></div>
@@ -182,9 +174,9 @@ export function CreativeStudioCaseStudy() {
 
           <motion.div
             className="studio-phone"
-            initial={reducedMotion ? false : { opacity: 0, y: 70 }}
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 24 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : 0.95 }}
+            transition={{ duration: 0.6, ease: portfolioEase, delay: 0.4 }}
           >
             <div className="studio-phone-notch" aria-hidden="true" />
             <div className="studio-chat-header">
@@ -212,10 +204,10 @@ export function CreativeStudioCaseStudy() {
           </motion.div>
 
           <motion.div
-            className="studio-result-card"
-            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            data-motion-card className="studio-result-card"
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 24 }}
             animate={inView ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : 2.65 }}
+            transition={{ duration: 0.6, ease: portfolioEase, delay: 0.48 }}
           >
             <span>RESULT</span>
             <p>Daily content work went from hours to a quick review and approve, at a very low running cost.</p>

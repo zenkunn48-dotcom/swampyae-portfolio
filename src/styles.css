@@ -735,3 +735,35 @@ main p.text-muted-foreground:not(.case-window *, .studio-visual *) { color: var(
 header > .glass > button:first-child { color: var(--foreground); }
 .glass[class*="rounded-full"], .glass-panel [class*="rounded-full"] { color: var(--body); }
 .analytics-tooltip, .analytics-card:hover { box-shadow: var(--card-shadow); }
+
+/* Subtle motion only: no typography or layout changes. */
+.hero-name-mask { overflow: hidden; }
+.hero-name-letter { display: inline-block; font-style: normal; }
+.portfolio-scroll-progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 110; background: var(--primary); transform-origin: left; pointer-events: none; }
+.portfolio-nav-link { position: relative; isolation: isolate; }
+.portfolio-nav-pill { position: absolute; inset: auto 0 -7px; height: 3px; border-radius: 999px; background: var(--primary); pointer-events: none; }
+.portfolio-grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23111111' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
+.dark .portfolio-grain { opacity: 0; }
+html.portfolio-smooth { scroll-behavior: auto; }
+[data-motion-card] { transition: border-color 250ms; }
+[data-motion-card]:hover, [data-motion-card]:focus-within { border-color: var(--primary) !important; }
+[data-motion-card] img { transition: opacity 250ms, filter 250ms; }
+.brand-logo { filter: grayscale(1); transition: filter 250ms, opacity 250ms, transform 250ms; }
+#brands .group:hover .brand-logo { filter: grayscale(0); }
+#brands .glass-panel:hover .marquee-track, #brands .glass-panel:focus-within .marquee-track { animation-play-state: paused; }
+.marquee-control { position: absolute; right: 12px; bottom: 8px; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--accent-text); }
+.journey-dot { border: 1px solid var(--border); background: var(--card); }
+.journey-dot-fill { display: block; width: 100%; height: 100%; background: var(--primary); }
+.portfolio-page :is(button,a) .lucide-arrow-right, .portfolio-page :is(button,a) .lucide-arrow-up-right { transition: transform 250ms; }
+.portfolio-page :is(button,a):hover .lucide-arrow-right, .portfolio-page :is(button,a):hover .lucide-arrow-up-right { transform: translateX(4px); }
+.case-flow-node, .case-flow-node:hover, .case-flow-node.is-highlighted, .case-node-flash, .case-active-dot, .case-mobile-pulse { box-shadow: none; }
+.case-data-pulse { filter: none; }
+.studio-browser { box-shadow: var(--card-shadow); }
+.studio-skeletons.is-active span { background-image: none; animation: idle-opacity 0.9s ease-out 0.85s both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .portfolio-page :is(button,a):hover :is(.lucide-arrow-right,.lucide-arrow-up-right) { transform: none; }
+  .portfolio-page [data-motion-card], .portfolio-page [data-motion-card] img { transform: none !important; }
+  .portfolio-page .brand-logo { transform: none !important; }
+  .marquee-track { animation: none !important; }
+}

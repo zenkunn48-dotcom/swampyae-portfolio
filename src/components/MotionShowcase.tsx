@@ -14,15 +14,12 @@ export function MotionShowcase() {
   return (
     <section id="motion" className="py-12 sm:py-20" aria-labelledby="motion-heading">
       <div className="max-w-[1100px]">
-        <span className="glass inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase text-cyan">MOTION PORTFOLIO</span>
-        <h2 id="motion-heading" className="mt-4 text-3xl font-bold sm:text-4xl">Motion <span className="text-gradient">Showcase</span></h2>
-        <p className="mt-2 mb-6 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">Where strategic planning, paid media execution, data-backed performance, and creative craft come together in motion—capturing key career milestones and high-converting brand campaigns.</p>
+        <span data-motion-reveal className="glass inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase text-cyan">MOTION PORTFOLIO</span>
+        <h2 data-motion-reveal id="motion-heading" className="mt-4 text-3xl font-bold sm:text-4xl">Motion <span className="text-gradient">Showcase</span></h2>
+        <p data-motion-reveal className="mt-2 mb-6 font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">Where strategic planning, paid media execution, data-backed performance, and creative craft come together in motion—capturing key career milestones and high-converting brand campaigns.</p>
       </div>
       <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.6 }}
+        data-motion-reveal
         className="motion-player glass gradient-border relative mx-auto aspect-video w-full max-w-[1100px] rounded-2xl"
       >
         {playing && embed ? (
